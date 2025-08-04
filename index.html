@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Perfil Pessoal Interativo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    #perfil {
+      padding: 20px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      background-color: #f9f9f9;
+      max-width: 500px;
+    }
+    #descricao {
+      display: none;
+      margin-top: 10px;
+    }
+    ul {
+      list-style-type: disc;
+      padding-left: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="perfil">
+    <h2>Jordan paim</h2>
+    
+    <!-- Botão 1 -->
+    <button id="btn-cor">Mudar Cor de Fundo</button>
+
+    <!-- Botão 2 -->
+    <button id="btn-descricao">Mostrar/Esconder Descrição</button>
+    <p id="descricao">Sou um desenvolvedor jordan apaixonado por tecnologia e comunicação visual.</p>
+
+    <!-- Lista de habilidades -->
+    <h3>Habilidades</h3>
+    <ul id="lista-habilidades">
+      <li>HTML</li>
+      <li>CSS</li>
+    </ul>
+
+    <!-- Botão 3 -->
+    <button id="btn-adicionar">Adicionar Habilidade</button>
+
+    <!-- Botão 4 -->
+    <button id="btn-remover">Remover Habilidade</button>
+  </div>
+
+  <script>
+    // 1. Mudar cor de fundo
+    const perfil = document.getElementById('perfil');
+    const btnCor = document.getElementById('btn-cor');
+    btnCor.addEventListener('click', () => {
+      perfil.style.backgroundColor = perfil.style.backgroundColor === 'lightblue' ? '#f9f9f9' : 'lightblue';
+    });
+
+    // 2. Mostrar/Esconder descrição
+    const descricao = document.getElementById('descricao');
+    const btnDescricao = document.getElementById('btn-descricao');
+    btnDescricao.addEventListener('click', () => {
+      descricao.style.display = descricao.style.display === 'none' ? 'block' : 'none';
+    });
+
+    // 3. Adicionar habilidade
+    const btnAdicionar = document.getElementById('btn-adicionar');
+    const lista = document.getElementById('lista-habilidades');
+    btnAdicionar.addEventListener('click', () => {
+      const novaHabilidade = prompt('Digite uma nova habilidade:');
+      if (novaHabilidade) {
+        const li = document.createElement('li');
+        li.textContent = novaHabilidade;
+        lista.appendChild(li);
+      }
+    });
+
+    // 4. Remover habilidade
+    const btnRemover = document.getElementById('btn-remover');
+    btnRemover.addEventListener('click', () => {
+      const habilidadeRemover = prompt('Digite o nome da habilidade a remover:');
+      const itens = lista.getElementsByTagName('li');
+      for (let i = 0; i < itens.length; i++) {
+        if (itens[i].textContent.toLowerCase() === habilidadeRemover.toLowerCase()) {
+          lista.removeChild(itens[i]);
+          break;
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>
